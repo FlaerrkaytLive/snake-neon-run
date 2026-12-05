@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Змейка</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <p class="eyebrow">NEON RUN</p>
+            <h1>SNAKE<span>.</span></h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="currency-pill" aria-label="Кристаллы"><span>◆</span><b id="currency">0</b></div>
+          <button id="pauseButton" class="icon-button" type="button" aria-label="Пауза">
+            <span class="pause-icon"></span>
+          </button>
+          <button id="soundButton" class="icon-button" type="button" aria-label="Выключить звук">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6.8 8.5H3.5v7h3.3L11 19V5Zm4.4 3.1a5.5 5.5 0 0 1 0 7.8M17.8 5.7a9 9 0 0 1 0 12.6"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="scorebar" aria-label="Счёт">
+        <div class="score-card score-primary">
+          <span>СЧЁТ</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="score-card" id="bestCard">
+          <span>РЕКОРД</span>
+          <strong id="best">0</strong>
+        </div>
+        <div class="combo-card" id="comboCard">
+          <span>КОМБО</span>
+          <strong id="combo">×1</strong>
+        </div>
+      </section>
+
+      <section class="board-shell" id="boardShell">
+        <canvas id="game" width="600" height="600" aria-label="Игровое поле змейки"></canvas>
+        <div class="board-hud">
+          <div class="level-pill"><span id="levelDot"></span><b id="levelName">ЗОНА 1</b></div>
+          <div class="shield-pill" id="shieldPill"><span>◈</span><b id="shieldCount">0</b></div>
+        </div>
+        <div id="comboBurst" class="combo-burst">×2</div>
+        <div id="recordToast" class="record-toast">НОВЫЙ РЕКОРД</div>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <div class="overlay-glow"></div>
+            <div class="ready-content">
+              <p id="overlayLabel">НЕОНОВЫЙ РЕЙД</p>
+              <h2 id="overlayTitle">ГОТОВ К ПОБЕГУ?</h2>
+              <div id="missionPreview" class="mission-preview">
+                <span>ЦЕЛЬ СЕССИИ</span>
+                <strong id="missionPreviewText">Собери 5 кристаллов</strong>
+              </div>
+            </div>
+            <div id="resultStats" class="result-panel" hidden>
+              <div id="newRecordBadge" class="new-record" hidden>NEW RECORD</div>
+              <div class="result-main">
+                <span>РЕЗУЛЬТАТ</span>
+                <strong id="resultScore">0</strong>
+              </div>
+              <div class="result-divider"></div>
+              <div class="result-grid">
+                <div><span>РЕКОРД</span><strong id="resultBest">0</strong></div>
+                <div><span>КРИСТАЛЛЫ</span><strong id="resultFoods">0</strong></div>
+              </div>
+              <div id="achievementRow" class="achievement-row"></div>
+              <div id="endReason" class="end-reason">Стену коснулась змейка</div>
+            </div>
+            <button id="startButton" type="button"><span>НАЧАТЬ ИГРУ</span><b>→</b></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mission-strip" aria-label="Ежедневная цель">
+        <div class="mission-icon">◆</div>
+        <div class="mission-copy">
+          <div><span>ЕЖЕДНЕВНАЯ ЦЕЛЬ</span><b id="missionProgress">0 / 5</b></div>
+          <div class="progress-track"><i id="missionBar"></i></div>
+        </div>
+        <div class="mission-reward"><span id="streakCount">Серия 0</span></div>
+      </section>
+
+      <div class="controls" aria-label="Управление">
+        <button class="control control-up" data-direction="up" type="button" aria-label="Вверх">↑</button>
+        <button class="control control-left" data-direction="left" type="button" aria-label="Влево">←</button>
+        <button class="control control-down" data-direction="down" type="button" aria-label="Вниз">↓</button>
+        <button class="control control-right" data-direction="right" type="button" aria-label="Вправо">→</button>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
